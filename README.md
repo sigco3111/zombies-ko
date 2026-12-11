@@ -11,6 +11,18 @@
 
 원작: https://github.com/ethanplusai/zombies · 라이브: https://zombies.ethanplus.ai
 
+## 목차
+
+- [스크린샷](#스크린샷)
+- [한글판 특징](#한글판-특징)
+- [실행하기](#실행하기)
+- [작동 방식](#작동-방식)
+- [프로젝트 구조](#프로젝트-구조)
+- [크레딧](#크레딧)
+- [명중률과 점수 집계](#명중률과-점수-집계)
+- [검증 범위와 한계](#검증-범위와-한계)
+- [라이선스](#라이선스)
+
 ## 스크린샷
 
 | 타이틀 | 플레이 HUD |
@@ -92,6 +104,15 @@ npm test             # Vitest 1546개
 - 원작: **Graveyard Shift** — Built by Fable 5.2, prompted by [Ethan](https://x.com/ethanplusai)
   ([ethanplusai/zombies](https://github.com/ethanplusai/zombies))
 - 한글화: [sigco3111](https://github.com/sigco3111) with Instinct (2026)
+
+## 명중률과 점수 집계
+
+[`src/game/score.js`](src/game/score.js)는 방아쇠 한 번을 한 발로 셉니다. 샷건 펠릿 여러 개가 한 발에 맞아도 명중은 1회이고, 명중률은 `명중 / 발사`를 1 이하로 자릅니다. 예를 들어 12발 발사에 9발 명중이면 명중률은 75%입니다. 일시정지 중의 시간은 플레이 시간에 더하지 않습니다. 라운드 기록의 점수는 그 플레이에서 얻은 점수를 내림한 값입니다.
+
+## 검증 범위와 한계
+
+- README 보강 시 점수 집계 함수를 직접 호출해 예시를 확인했습니다. 이미지는 기존 한글판 화면입니다.
+- 모든 라운드 진행, 무기·좀비 조합, 온라인 순위판 동작은 다시 검증하지 않았습니다.
 
 ## 라이선스
 
